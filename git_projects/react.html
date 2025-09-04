@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Interview Preparation</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #61dafb;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: #20232a;
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-header i {
+            color: #61dafb;
+            font-size: 1.5rem;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .question {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+            cursor: pointer;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #20232a;
+        }
+        
+        .question-content {
+            margin-top: 10px;
+            color: #666;
+            display: none;
+        }
+        
+        .question.active .question-content {
+            display: block;
+        }
+        
+        .demo-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .counter-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .counter-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #20232a;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: #61dafb;
+            color: #20232a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #4fa8c5;
+            transform: translateY(-2px);
+        }
+        
+        .todo-container {
+            padding: 20px;
+        }
+        
+        .todo-input {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .todo-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px 0 0 6px;
+            font-size: 16px;
+        }
+        
+        .todo-input button {
+            border-radius: 0 6px 6px 0;
+            margin: 0;
+        }
+        
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .todo-item.completed span {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            padding: 20px;
+        }
+        
+        .highlight {
+            color: #61dafb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>React Interview Preparation</h1>
+            <p class="tagline">Common React interview questions with interactive examples</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-code"></i>
+                    <h2>Core React Concepts</h2>
+                </div>
+                <div class="card-body">
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What is React?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>React is a JavaScript library for building user interfaces. It's used for building interactive and dynamic web applications with a component-based architecture.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What are components in React?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>Components are independent, reusable pieces of UI. They are like JavaScript functions that return HTML via a render function.</p>
+                            <p>There are two types of components:</p>
+                            <ul>
+                                <li>Functional components (with hooks)</li>
+                                <li>Class components</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What is JSX?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>JSX is a syntax extension to JavaScript that looks similar to HTML. It allows you to write HTML elements in JavaScript and place them in the DOM without using createElement() methods.</p>
+                            <div class="demo-container">
+                                <p><strong>Example:</strong></p>
+                                <pre>const element = &lt;h1&gt;Hello, world!&lt;/h1&gt;;</pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What is Virtual DOM?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>The Virtual DOM is a lightweight JavaScript representation of the DOM. React uses it to perform efficient updates by:</p>
+                            <ol>
+                                <li>Creating a virtual representation of the UI</li>
+                                <li>Comparing it with the previous version when changes occur</li>
+                                <li>Updating only the changed parts in the real DOM</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cogs"></i>
+                    <h2>State & Props</h2>
+                </div>
+                <div class="card-body">
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What are props?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>Props (short for properties) are read-only inputs to components. They are passed from parent to child components and help make components reusable.</p>
+                            <div class="demo-container">
+                                <p><strong>Example:</strong></p>
+                                <pre>
+function Welcome(props) {
+    return &lt;h1&gt;Hello, {props.name}&lt;/h1&gt;;
+}
+
+// Usage
+&lt;Welcome name="Sara" /&gt;
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What is state?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>State is a built-in object that contains data or information about the component. It can change over time, and when it does, the component re-renders.</p>
+                            <p>See the counter example on this page for a demonstration of state management.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What are React Hooks?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>Hooks are functions that let you use state and other React features in functional components. They were introduced in React 16.8.</p>
+                            <p>Common hooks:</p>
+                            <ul>
+                                <li>useState - for managing state</li>
+                                <li>useEffect - for side effects</li>
+                                <li>useContext - for accessing context</li>
+                                <li>useReducer - for complex state logic</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="counter-container">
+                        <h3>useState Hook Example</h3>
+                        <p>This counter demonstrates state management with the useState hook:</p>
+                        <div class="counter-value" id="counter-value">0</div>
+                        <button onclick="increment()">Increment</button>
+                        <button onclick="decrement()">Decrement</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-list-ul"></i>
+                    <h2>Component Lifecycle</h2>
+                </div>
+                <div class="card-body">
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What are lifecycle methods?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>Lifecycle methods are special methods in class components that allow you to run code at specific points in a component's lifecycle.</p>
+                            <p>Main lifecycle phases:</p>
+                            <ul>
+                                <li>Mounting - when component is being created and inserted into the DOM</li>
+                                <li>Updating - when component is being re-rendered due to changes in props or state</li>
+                                <li>Unmounting - when component is being removed from the DOM</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-title">
+                            <span>What is useEffect hook?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="question-content">
+                            <p>The useEffect hook lets you perform side effects in functional components. It serves the same purpose as componentDidMount, componentDidUpdate, and componentWillUnmount in class components.</p>
+                            <div class="demo-container">
+                                <p><strong>Example:</strong></p>
+                                <pre>
+useEffect(() => {
+    // This runs after every render
+    document.title = `You clicked ${count} times`;
+}, [count]); // Only re-run if count changes
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-tasks"></i>
+                    <h2>Todo App Example</h2>
+                </div>
+                <div class="card-body">
+                    <p>This simple todo app demonstrates several React concepts:</p>
+                    <div class="todo-container">
+                        <div class="todo-input">
+                            <input type="text" id="todo-input" placeholder="Add a new task...">
+                            <button onclick="addTodo()">Add Todo</button>
+                        </div>
+                        <div id="todo-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Practice these concepts and build projects to prepare for your React interview!</p>
+            <p>Good luck with your preparation <span class="highlight">:)</span></p>
+        </div>
+    </div>
+
+    <script type="text/babel">
+        // Counter functionality
+        let counter = 0;
+        
+        function increment() {
+            counter++;
+            updateCounter();
+        }
+        
+        function decrement() {
+            counter--;
+            updateCounter();
+        }
+        
+        function updateCounter() {
+            document.getElementById('counter-value').textContent = counter;
+        }
+        
+        // Todo functionality
+        let todos = [];
+        let todoId = 0;
+        
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            const text = input.value.trim();
+            
+            if (text) {
+                todos.push({ id: todoId++, text, completed: false });
+                input.value = '';
+                renderTodos();
+            }
+        }
+        
+        function toggleTodo(id) {
+            const todo = todos.find(todo => todo.id === id);
+            if (todo) {
+                todo.completed = !todo.completed;
+                renderTodos();
+            }
+        }
+        
+        function deleteTodo(id) {
+            todos = todos.filter(todo => todo.id !== id);
+            renderTodos();
+        }
+        
+        function renderTodos() {
+            const todoList = document.getElementById('todo-list');
+            todoList.innerHTML = '';
+            
+            todos.forEach(todo => {
+                const todoElement = document.createElement('div');
+                todoElement.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                
+                todoElement.innerHTML = `
+                    <span onclick="toggleTodo(${todo.id})">${todo.text}</span>
+                    <button onclick="deleteTodo(${todo.id})">Delete</button>
+                `;
+                
+                todoList.appendChild(todoElement);
+            });
+        }
+        
+        // Question toggle functionality
+        document.querySelectorAll('.question-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const question = title.parentElement;
+                question.classList.toggle('active');
+                
+                const icon = title.querySelector('i');
+                if (question.classList.contains('active')) {
+                    icon.className = 'fas fa-chevron-up';
+                } else {
+                    icon.className = 'fas fa-chevron-down';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
